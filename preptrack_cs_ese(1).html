@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrepTrack — ESE Command Centre</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#18202b;--muted:#7c8796;--line:#e8ebef;--accent:#6258e8;--soft:#eeedff;--green:#159b72;--amber:#d58b25;--red:#d65d64;--shadow:0 10px 35px #202a3a0b}
+[data-theme=dark]{--bg:#10131a;--panel:#191e28;--ink:#eef1f7;--muted:#9aa5b5;--line:#2a3240;--accent:#948cff;--soft:#292644;--green:#4cc49b;--amber:#efb65d;--red:#ed8288;--shadow:0 10px 35px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;transition:.2s}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1440px;margin:auto;padding:26px 30px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border-radius:13px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:800;font-size:18px}.brand b{font-size:17px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}.actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:11px;font-weight:600;font-size:12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn:hover{transform:translateY(-1px)}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:18px}.welcome,.countdown{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}.eyebrow{color:var(--accent);font-size:10px;text-transform:uppercase;letter-spacing:1.4px;font-weight:800}.welcome h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1.2px;line-height:1.12;margin:10px 0}.welcome p{color:var(--muted);margin:0;max-width:620px}.stats{display:flex;gap:28px;margin-top:23px}.stat strong{display:block;font-size:22px;letter-spacing:-.7px}.stat span{font-size:11px;color:var(--muted)}
+.countdown{background:linear-gradient(135deg,var(--soft),var(--panel));display:flex;flex-direction:column;justify-content:space-between}.count-top{display:flex;justify-content:space-between;align-items:center}.pill{font-size:10px;border-radius:30px;padding:5px 9px;background:var(--soft);color:var(--accent);font-weight:800}.count-num{font-size:48px;font-weight:800;letter-spacing:-2px;line-height:1;margin:15px 0 4px}.count-num small{font-size:14px;letter-spacing:0;color:var(--muted);font-weight:600}.countdown p{margin:0;color:var(--muted)}.count-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:12px}
+.gridstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}.mini{padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.mini span{font-size:11px;color:var(--muted)}.mini strong{display:block;font-size:23px;margin-top:4px;letter-spacing:-.7px}.bar{height:6px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:var(--accent);border-radius:10px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:27px 0 13px;gap:15px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.5px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.tools{display:flex;gap:8px;flex-wrap:wrap}.search{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);min-width:210px;outline:none}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 11px;border-radius:30px;font-size:11px;font-weight:700}.filter.active{background:var(--soft);border-color:transparent;color:var(--accent)}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.subject{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);min-width:0}.sub-top{display:flex;justify-content:space-between;gap:12px}.sub-name{display:flex;gap:12px;min-width:0}.sub-icon{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:18px;flex-shrink:0}.sub-name h3{margin:0;font-size:14px;letter-spacing:-.2px}.sub-name p{margin:3px 0 0;color:var(--muted);font-size:11px}.exam{font-size:10px;color:var(--muted);text-align:right;white-space:nowrap}.exam b{display:block;color:var(--ink);font-size:12px}.progress-row{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:16px 0 6px}.progress-row b{color:var(--ink)}.subject .bar{margin:0;height:5px}.unit-list{margin-top:13px;border-top:1px solid var(--line)}details.unit{border-bottom:1px solid var(--line)}details.unit:last-child{border:0}details.unit summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;cursor:pointer;font-weight:700;font-size:12px}details.unit summary::-webkit-details-marker{display:none}.unit-meta{font-size:10px;color:var(--muted);font-weight:500}.topic-list{display:grid;gap:7px;padding:0 0 12px}.topic{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:11px;cursor:pointer}.topic input{accent-color:var(--accent);margin:2px 0 0}.topic.done span{text-decoration:line-through;opacity:.55}.subject-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.tag{font-size:10px;color:var(--muted);background:var(--bg);padding:5px 8px;border-radius:7px}.open-all{border:0;background:none;color:var(--accent);font-size:11px;font-weight:700}
+.bottom-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px}.panel h3{margin:0 0 3px;font-size:14px}.panel>p{margin:0 0 15px;color:var(--muted);font-size:11px}.exam-list{display:grid;gap:0}.exam-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.exam-row:last-child{border:0}.datebox{width:42px;height:43px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center;line-height:1;font-weight:800}.datebox small{font-size:9px;font-weight:700}.exam-info{flex:1}.exam-info b{font-size:12px;display:block}.exam-info small{font-size:10px;color:var(--muted)}.exam-state{font-size:10px;color:var(--muted);text-align:right}
+.notes{width:100%;min-height:112px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--ink);outline:none}.note-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:10px;margin-top:28px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.subjects{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}.gridstats{grid-template-columns:repeat(2,1fr)}.shell{padding:18px 14px 40px}.stats{gap:18px}}
+@media(max-width:500px){.top{align-items:flex-start}.actions{flex-wrap:wrap;justify-content:flex-end}.brand small{display:none}.welcome,.countdown{padding:19px}.count-num{font-size:40px}.section-head{align-items:flex-start;flex-direction:column}.search{width:100%}.tools{width:100%}.stats{justify-content:space-between}.mini{padding:13px}.exam{font-size:9px}}
+
+/* ── Motion + visual polish ───────────────────────────────────────────── */
+:root{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 8% 0%, color-mix(in srgb,var(--accent) 8%,transparent),transparent 34rem),
+  radial-gradient(ellipse at 96% 16%, color-mix(in srgb,var(--green) 6%,transparent),transparent 30rem),
+  var(--bg);
+}
+.shell{animation:pageIn .65s cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.logo{box-shadow:0 7px 18px color-mix(in srgb,var(--accent) 28%,transparent);position:relative;overflow:hidden}
+.logo:after{content:"";position:absolute;inset:-60% -30%;background:linear-gradient(110deg,transparent 38%,#ffffff66 50%,transparent 62%);transform:translateX(-100%);animation:logoShine 5s ease-in-out infinite}
+@keyframes logoShine{0%,65%,100%{transform:translateX(-100%)}85%{transform:translateX(100%)}}
+.welcome,.countdown,.mini,.subject,.panel{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.welcome,.countdown{position:relative;overflow:hidden}
+.welcome:after{content:"";position:absolute;width:230px;height:230px;border:1px solid color-mix(in srgb,var(--accent) 12%,transparent);border-radius:50%;right:-90px;bottom:-155px;box-shadow:0 0 0 22px color-mix(in srgb,var(--accent) 3%,transparent),0 0 0 48px color-mix(in srgb,var(--accent) 2%,transparent);pointer-events:none}
+.countdown{background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 13%,var(--panel)),var(--panel) 75%);background-size:150% 150%;animation:gradientDrift 12s ease infinite}
+@keyframes gradientDrift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.mini:hover,.subject:hover,.panel:hover{transform:translateY(-3px);box-shadow:0 15px 38px #18202b12;border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+.btn,.filter,.open-all{transition:all .18s ease}
+.btn:active,.filter:active{transform:scale(.97)}
+.subject{animation:cardIn .45s both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.subject .bar i,.mini .bar i{transition:width .65s cubic-bezier(.2,.8,.2,1)}
+details.unit summary{transition:color .18s ease}
+details.unit summary:hover{color:var(--accent)}
+details.unit[open] summary{color:var(--accent)}
+.topic{padding:3px 5px;border-radius:7px;transition:background .18s ease,color .18s ease}
+.topic:hover{background:var(--bg);color:var(--ink)}
+.topic input{width:14px;height:14px;cursor:pointer;accent-color:var(--accent);transition:transform .15s ease}
+.topic input:checked{animation:checkPop .25s ease}
+@keyframes checkPop{50%{transform:scale(1.25)}}
+.pill{animation:pillPulse 3s ease-in-out infinite}
+@keyframes pillPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 9%,transparent)}}
+.datebox{transition:transform .2s ease}
+.exam-row:hover .datebox{transform:rotate(-4deg) scale(1.05)}
+.search:focus,.notes:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+.search,.notes{transition:border-color .18s ease,box-shadow .18s ease}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">P</div><div><b>PrepTrack</b><small>KIET · B.Tech CS · Semester I</small></div></div>
+ <div class="actions"><button class="btn" id="exportBtn">Export data ↗</button><button class="btn" id="themeBtn">◐ Theme</button></div>
+</header>
+<section class="hero">
+ <div class="welcome"><div class="eyebrow">Your ESE workspace · 2026</div><h1>Make every study session<br>count.</h1><p>A focused command centre for your first-semester ESE. Track topics, monitor progress and keep the next paper in sight.</p>
+  <div class="stats"><div class="stat"><strong id="doneCount">0</strong><span>Topics completed</span></div><div class="stat"><strong id="totalCount">0</strong><span>Total topics</span></div><div class="stat"><strong id="subjectCount">7</strong><span>Exam subjects</span></div></div>
+ </div>
+ <div class="countdown"><div><div class="count-top"><span class="eyebrow">Next examination</span><span class="pill" id="nextStatus">UP NEXT</span></div><div class="count-num" id="daysLeft">—</div><p id="nextSubject">Loading your next paper…</p></div><div class="count-foot"><span id="nextDate">14 December 2026</span><b id="nextTime">09:30 AM – 12:30 PM</b></div></div>
+</section>
+<section class="gridstats">
+ <div class="mini"><span>Overall syllabus progress</span><strong id="overallPct">0%</strong><div class="bar"><i id="overallBar" style="width:0%"></i></div></div>
+ <div class="mini"><span>Subjects in progress</span><strong id="inProgress">0 / 7</strong><div class="bar"><i id="subjectBar" style="width:0%"></i></div></div>
+ <div class="mini"><span>Next paper in</span><strong id="miniDays">—</strong><span id="miniDate">14 Dec · Calculus</span></div>
+ <div class="mini"><span>Study status</span><strong id="studyStatus">Ready</strong><span>Small consistent wins add up.</span></div>
+</section>
+<div class="section-head"><div><h2>Your subjects</h2><p>Open a unit to reveal its syllabus checklist. Progress saves automatically on this device.</p></div><div class="tools"><input class="search" id="search" placeholder="⌕  Search subjects or topics…"></div></div>
+<div class="filters" id="filters">
+ <button class="filter active" data-filter="all">All subjects</button><button class="filter" data-filter="pending">Needs work</button><button class="filter" data-filter="done">Completed</button><button class="filter" data-filter="soon">Upcoming first</button>
+</div>
+<div class="subjects" id="subjects"></div>
+<div class="bottom-grid">
+ <section class="panel"><h3>Exam runway</h3><p>Official CS-column schedule · December 2026</p><div class="exam-list" id="examList"></div></section>
+ <section class="panel"><h3>Study notes</h3><p>Keep a running plan, doubts or last-minute reminders. Saved locally.</p><textarea class="notes" id="notes" placeholder="Today I will…&#10;Doubts to clear…&#10;Revise before the exam…"></textarea><div class="note-meta"><span>Autosaved to this browser</span><span id="saveState">All changes saved</span></div></section>
+</div>
+<footer>PrepTrack · Private by default · Your progress stays in this browser using LocalStorage.</footer>
+</div>
+<script>
+const exams=[
+ {id:"calculus",name:"Calculus for Engineers",code:"26MA101BSL",date:"2026-12-14",time:"09:30 AM – 12:30 PM",icon:"∫",units:[
+ ["Differential Calculus I",["Limits, continuity and differentiability for functions of two variables","Partial derivatives","Composite functions and total derivative","Euler’s theorem for homogeneous functions","Change of variables (except polar form)"]],
+ ["Differential Calculus II",["Taylor’s and Maclaurin’s expansion for functions of two variables","Jacobians and properties of Jacobian","Hessian matrix","Maxima and minima of functions of several variables","Lagrange’s method of multipliers"]],
+ ["Vector Differentiation",["Scalar and vector point functions","Gradient of a scalar field","Directional derivatives","Divergence and curl","Solenoidal and irrotational vector fields"]],
+ ["Multiple Integral",["Evaluation of double integrals","Change of order of integration","Change of variables in double integrals","Area of a bounded region using double integrals"]],
+ ["Complex Variable – Differentiation",["Functions of a complex variable","Limit, continuity and differentiability","Analytic functions","Cauchy–Riemann equations (Cartesian and polar)","Harmonic functions","Conformal mapping and Möbius transformation"]]
+ ]},
+ {id:"communication",name:"Communication Skills",code:"26AS101HSP",date:"2026-12-15",time:"Slot 1 · 09:30 AM – 04:30 PM",icon:"✦",units:[
+ ["Speaking & presentation",["Professional introduction","Lunchtime routine and food talk","Short structured speaking responses","Video journaling / prepared speaking","Clarity, confidence and delivery"]],
+ ["Communication practice",["Listening and responding","Vocabulary and sentence construction","Group discussion / interaction","Non-verbal communication","Revise class activities and slot instructions"]]
+ ]},
+ {id:"physics",name:"Engineering Physics",code:"26PH103BSL",date:"2026-12-16",time:"09:30 AM – 12:30 PM",icon:"⚛",units:[
+ ["Quantum Physics",["Inadequacy of classical mechanics","Planck’s theory of black body radiation (qualitative)","de-Broglie concept of matter waves","Heisenberg’s uncertainty principle","Phase velocity and group velocity","Time-dependent and time-independent Schrödinger wave equations","Physical interpretation of wave function","Particle in a one-dimensional box"]],
+ ["Semiconductors and Its Devices",["Band theory of solids","Fermi–Dirac distribution","Free carrier density (electrons and holes)","Conductivity of semiconductors","Fermi level in intrinsic and extrinsic semiconductors","Bipolar junction transistor: PNP and NPN","Introduction to FET and MOSFET; I–V characteristics"]],
+ ["Applications of Semiconducting Devices",["Solar cell: photovoltaic effect, construction and working","Solar cell I–V characteristics and applications","Photodetector and phototransistor principles","Photodiode and PIN diode: construction, working and applications","Direct and indirect band-gap semiconductors","Homo- and heterojunction LEDs; construction, working and characteristics"]],
+ ["Fiber Optics",["Total internal reflection","Critical angle and acceptance angle","Numerical aperture","V-number (qualitative)","Classification by modes and refractive-index profile","Applications of optical fibre and fibre-optic sensors"]],
+ ["Advanced Materials for Computing Systems",["Dielectric materials, dielectric constant and polarization","Diamagnetic, paramagnetic and ferromagnetic materials","Hysteresis curve and applications","Smart materials","Piezoelectric materials and applications"]]
+ ]},
+ {id:"dld",name:"Digital Logic Design",code:"26CS101ESB",date:"2026-12-18",time:"09:30 AM – 12:30 PM",icon:"⌁",units:[
+ ["Fundamentals of Digital Logic",["Number systems: binary, octal and hexadecimal","Binary arithmetic and codes: BCD, Gray","Code converters","Boolean algebra and theorems","SOP and POS forms","K-map minimization including don’t-care conditions","Quine–McCluskey method","Logic gates and universal-gate implementation"]],
+ ["Combinational Logic Circuits",["Half adder and full adder","Half subtractor and full subtractor","Binary adder/subtractor","4-bit ripple-carry and carry-lookahead adders","Multiplexers and demultiplexers","Encoders and priority encoders","Decoders","4-bit magnitude comparator"]],
+ ["Sequential Logic Circuits and Design",["SR latch using NAND/NOR","Latch vs flip-flop","SR, JK, D and T flip-flops","Flip-flop excitation tables and conversions","Level and edge triggering","State diagram, state table and state reduction","Synchronous sequential circuit design"]],
+ ["Registers, Counters and Timing Analysis",["Registers and shift registers: SISO, SIPO, PISO, PIPO","Asynchronous and synchronous counters","Modulo-N counter","Propagation delay","Setup time and hold time"]],
+ ["Digital System Design and HDL",["Datapath components and ALU","PLA and PAL","CPU bus implementation using MUX and tri-state buffers","Introduction to Verilog/VHDL","Combinational and sequential circuit implementation using HDL"]]
+ ]},
+ {id:"pps",name:"Programming for Problem Solving",code:"26IT101ESB",date:"2026-12-21",time:"09:30 AM – 04:30 PM",icon:"{ }",units:[
+ ["Introduction to Programming & Control Structures (C++)",["Structure of a C++ program; compilation and execution","Tokens, variables, constants and data types","Operators, precedence, associativity and type conversion","if, if-else, nested if, ladder and switch","while, do-while, for and nested loops","break and continue","Pattern and logic-building problems"]],
+ ["Arrays & Pointers",["1D arrays: declaration, initialization and traversal","Array insertion and deletion","2D arrays and basic operations","Pointer declaration and pointer arithmetic","Pointers and arrays; pointer to pointer","Arrays of pointers","Dynamic memory allocation using new and delete"]],
+ ["Functions & Recursion",["Function declaration, definition, prototype and calling","Call by value and call by reference","Passing arrays to functions","Scope and lifetime of variables","Storage classes: auto, register, extern and static","Recursion: factorial, Fibonacci, GCD and power"]],
+ ["Strings and Structures",["String declaration, initialization, input and output","Concatenation, length, comparison and substring","Structure declaration and initialization","Accessing members and nested structures","Arrays of structures","Passing structures to functions"]],
+ ["Standard Template Library (STL)",["STL components: containers, iterators and algorithms","vector and array containers","Traversal, insertion, deletion and element access","begin(), end(), rbegin() and rend()","sort(), find(), reverse(), count()","min_element() and max_element()"]]
+ ]},
+ {id:"webcloud",name:"Web Designing and Cloud Foundations",code:"26IT103PCP",date:"2026-12-23",time:"09:30 AM – 04:30 PM",icon:"⌘",units:[
+ ["Web Technology Fundamentals, Web Designing & HTML",["Web technologies and evolution of WWW","Internet architecture; HTTP, HTTPS, URL, DNS and browsers","Client-server architecture and development workflow","HTML: formatting, lists, tables, images, frames and forms","XML, DTD, XML Schema, DOM and SAX","HTML5 semantic elements, audio and video","UI/UX principles and wireframing using Figma"]],
+ ["CSS, JavaScript, jQuery & GitHub",["CSS linking, selectors, IDs and classes","Positioning, layouts, alignment, transitions and pseudo-classes","Responsive design and media queries","JavaScript variables, functions, forms and objects","DOM manipulation and event-driven interaction","AJAX and jQuery; interactive components","Git repositories, branches and commits; GitHub hosting"]],
+ ["CMS, Cloud Foundations & DevOps",["CMS and WordPress architecture, themes, plugins and pages","Cloud computing concepts, evolution and architecture","SaaS, PaaS and IaaS","Public, private and hybrid cloud","DevOps principles and lifecycle","Continuous Delivery, CI/CD and REST architecture","Cloud-native application development"]],
+ ["REST APIs, Containerization & Cloud Security",["REST API principles and request-response lifecycle","JSON data exchange and IBM Watson REST APIs","Docker fundamentals, images and container lifecycle","Docker Hub and IBM Cloud Container Registry","Kubernetes orchestration","Cloud data protection and IAM","Cloud database fundamentals and IBM Cloudant"]],
+ ["AWS and IBM Cloud Services",["Amazon EC2, AMIs and instance management","EC2 networking, storage, Security Groups and Elastic IP","Hosting web applications on EC2","Amazon S3 buckets, objects and storage classes","S3 access management, static hosting, versioning and lifecycle","IBM Cloud dashboard, catalog, compute and object storage","IBM Watson services; AWS vs IBM Cloud"]]
+ ]},
+ {id:"design",name:"Design and Realization",code:"26ME101ESB",date:"2026-12-24",time:"09:30 AM – 04:30 PM",icon:"◈",units:[
+ ["Computer-aided Design – 2D Drawing",["Engineering drawing fundamentals","First-angle and third-angle projection","Orthographic projection of points and solids","Principles of isometric projection","CAD software structure and Fusion 360 GUI/tools","2D drawing, sketching and editing commands","Geometric constraints"]],
+ ["Computer-aided Design – 3D Modelling",["3D modelling fundamentals","Fusion 360: extrude, revolve, loft and sweep","Creating 3D parts from 2D sketches","Part editing and modification","Assembly modelling and constraints","Exploded views and animations"]],
+ ["3D Printing",["Introduction to 3D printing and 3D scanning","Preparing 3D models for printing","AM file formats","Uniform and adaptive slicing","Process-path generation","Cura or similar AM software interface"]],
+ ["Additive Manufacturing",["Design considerations: supports, overhangs and infill","Post-processing of 3D printed parts","Liquid-based 3D printing techniques","Solid-state 3D printing techniques","Powder-based 3D printing techniques"]],
+ ["Computer Aided Manufacturing",["Introduction to CNC machining","Types and components of CNC machines","3-axis and 5-axis configurations","G-code and M-code programming basics","3D models and file formats for CNC machining"]]
+ ]}
+];
+const KEY="preptrack_cs_ese_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+state.completed=state.completed||{};state.theme=state.theme||"light";state.notes=state.notes||"";
+const $=id=>document.getElementById(id);
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state));$("saveState").textContent="Saved just now";setTimeout(()=>$("saveState").textContent="All changes saved",900)};
+const flat=()=>exams.flatMap(s=>s.units.flatMap((u,ui)=>u[1].map((t,ti)=>({key:`${s.id}-${ui}-${ti}`,subject:s.id,text:t}))));
+const counts=()=>{let all=flat(),done=all.filter(x=>state.completed[x.key]).length;return{all:all.length,done,pct:Math.round(done/all.length*100)}};
+const dateObj=s=>new Date(s+"T09:30:00");
+const daysUntil=s=>Math.ceil((dateObj(s)-new Date(new Date().toDateString()))/86400000);
+function nextExam(){return exams.filter(s=>dateObj(s.date)>=new Date(new Date().toDateString())).sort((a,b)=>a.date.localeCompare(b.date))[0]||exams[exams.length-1]}
+function renderHeader(){let c=counts(),n=nextExam(),days=daysUntil(n.date);$("doneCount").textContent=c.done;$("totalCount").textContent=c.all;$("overallPct").textContent=c.pct+"%";$("overallBar").style.width=c.pct+"%";let active=exams.filter(s=>{let x=s.units.flatMap(u=>u[1]).filter(t=>state.completed[`${s.id}-${s.units.flatMap(u=>u[1]).indexOf(t)}`]);return true}).length;$("inProgress").textContent=exams.filter(s=>{let total=s.units.reduce((a,u)=>a+u[1].length,0),done=s.units.reduce((a,u,ui)=>a+u[1].filter((t,ti)=>state.completed[`${s.id}-${ui}-${ti}`]).length,0);return done>0&&done<total}).length+" / "+exams.length;$("subjectBar").style.width=(exams.filter(s=>s.units.every((u,ui)=>u[1].every((t,ti)=>state.completed[`${s.id}-${ui}-${ti}`]))).length/exams.length*100)+"%";$("subjectCount").textContent=exams.length;$("daysLeft").innerHTML=days<=0?`TODAY <small>· exam day</small>`:`${days} <small>days to go</small>`;$("nextSubject").textContent=n.name+" · "+n.code;$("nextDate").textContent=new Date(n.date+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});$("nextTime").textContent=n.time;$("miniDays").textContent=days<=0?"Today":days+" days";$("miniDate").textContent=new Date(n.date+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+" · "+n.name;$("studyStatus").textContent=c.pct===100?"Complete":c.pct>=60?"On track":c.pct>=25?"Building":"Ready"}
+function renderSubjects(){let q=$("search").value.toLowerCase(),f=document.querySelector(".filter.active").dataset.filter;let list=exams.filter(s=>{let topics=s.units.flatMap(u=>u[1]),done=topics.filter((t,idx)=>{let k=s.id+"-"+s.units.findIndex(u=>u[1].includes(t))+"-"+s.units[s.units.findIndex(u=>u[1].includes(t))][1].indexOf(t);return state.completed[k]}).length;let total=topics.length;let match=(s.name+" "+s.code+" "+topics.join(" ")).toLowerCase().includes(q);return match&&(f==="all"||(f==="pending"&&done<total)||(f==="done"&&done===total)||(f==="soon"&&daysUntil(s.date)>=0))}).sort((a,b)=>f==="soon"?a.date.localeCompare(b.date):0);
+$("subjects").innerHTML=list.map((s,cardIndex)=>{let total=s.units.reduce((a,u)=>a+u[1].length,0),done=s.units.reduce((a,u,ui)=>a+u[1].filter((t,ti)=>state.completed[`${s.id}-${ui}-${ti}`]).length,0),pct=Math.round(done/total*100),d=daysUntil(s.date);return `<article class="subject" style="--i:${cardIndex}"><div class="sub-top"><div class="sub-name"><div class="sub-icon">${s.icon}</div><div><h3>${s.name}</h3><p>${s.code} · ${total} checklist topics</p></div></div><div class="exam">${d<0?"Completed":d===0?"Today":d+" days"}<b>${new Date(s.date+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short"})}</b></div></div><div class="progress-row"><span>SYLLABUS PROGRESS</span><b>${done}/${total} · ${pct}%</b></div><div class="bar"><i style="width:${pct}%"></i></div><div class="unit-list">${s.units.map((u,ui)=>{let ud=u[1].filter((t,ti)=>state.completed[`${s.id}-${ui}-${ti}`]).length;return `<details class="unit"><summary><span>${u[0]}</span><span class="unit-meta">${ud}/${u[1].length} <span>⌄</span></span></summary><div class="topic-list">${u[1].map((t,ti)=>{let k=`${s.id}-${ui}-${ti}`,ok=!!state.completed[k];return `<label class="topic ${ok?"done":""}"><input type="checkbox" data-key="${k}" ${ok?"checked":""}><span>${t}</span></label>`}).join("")}</div></details>`}).join("")}</div><div class="subject-foot"><span class="tag">${s.time}</span><button class="open-all" data-open="${s.id}">Expand units ↗</button></div></article>`}).join("")||`<div class="panel">No matching subjects or topics.</div>`;
+$("subjects").querySelectorAll("input[data-key]").forEach(el=>el.addEventListener("change",()=>{state.completed[el.dataset.key]=el.checked;save();renderHeader();renderSubjects()}));$("subjects").querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",()=>{let card=el.closest(".subject"),ds=card.querySelectorAll("details");let open=[...ds].some(x=>!x.open);ds.forEach(x=>x.open=open);el.textContent=open?"Collapse units":"Expand units ↗"}))}
+function renderExams(){$("examList").innerHTML=exams.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(s=>`<div class="exam-row"><div class="datebox"><div>${new Date(s.date+"T00:00:00").getDate()}<small>${new Date(s.date+"T00:00:00").toLocaleDateString("en-IN",{month:"short"}).toUpperCase()}</small></div></div><div class="exam-info"><b>${s.name}</b><small>${s.code} · ${s.time}</small></div><div class="exam-state">${daysUntil(s.date)<0?"Passed":daysUntil(s.date)===0?"Today":daysUntil(s.date)+"d left"}</div></div>`).join("")}
+$("search").addEventListener("input",renderSubjects);$("filters").addEventListener("click",e=>{let b=e.target.closest("button[data-filter]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderSubjects()});$("notes").value=state.notes;$("notes").addEventListener("input",()=>{state.notes=$("notes").value;save()});
+$("themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=state.theme==="dark"?"dark":"";save()};$("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),state},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="preptrack-backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.documentElement.dataset.theme=state.theme==="dark"?"dark":"";renderHeader();renderSubjects();renderExams();
+</script>
+</body></html>
