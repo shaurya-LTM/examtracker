@@ -217,3 +217,32 @@ create policy activity_insert_own on public.study_activity for insert to authent
 
 -- No client-writable aggregate scores. Leaderboards must be computed from
 -- validated progress data in a later view/RPC with explicit privacy rules.
+
+
+-- Course-level progress used by the current PrepTrack dashboard.
+-- This is separate from topic_progress so the frontend can sync its current
+-- course checklist without pretending a course checkbox is a full topic syllabus.
+create table if not exists public.course_progress (
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  branch_id text not null references public.branches(id),
+  semester smallint not null default 1 check(semester between 1 and 8),
+  course_code text not null,
+  completed boolean not null default false,
+  updated_at timestamptz not null default now(),
+  primary key(user_id,branch_id,semester,course_code)
+);
+create index if not exists course_progress_user_idx
+  on public.course_progress(user_id,updated_at desc);
+alter table public.course_progress enable row level security;
+drop policy if exists course_progress_read_own on public.course_progress;
+drop policy if exists course_progress_insert_own on public.course_progress;
+drop policy if exists course_progress_update_own on public.course_progress;
+drop policy if exists course_progress_delete_own on public.course_progress;
+create policy course_progress_read_own on public.course_progress
+  for select to authenticated using(user_id=auth.uid());
+create policy course_progress_insert_own on public.course_progress
+  for insert to authenticated with check(user_id=auth.uid());
+create policy course_progress_update_own on public.course_progress
+  for update to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
+create policy course_progress_delete_own on public.course_progress
+  for delete to authenticated using(user_id=auth.uid());
