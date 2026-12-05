@@ -246,7 +246,7 @@ end $$;
 create or replace function public.get_friendships()
 returns table(request_id uuid,user_id uuid,username text,display_name text,branch_id text,status text,direction text)
 language sql stable security definer set search_path=public as $$
-  select f.id,p.id,p.username,p.display_name,p.branch_id,f.status,
+  select f.id,p.id,p.username,p.display_name,p.branch_id,f.status::text,
     case when f.requester_id=auth.uid() then 'outgoing' else 'incoming' end
   from public.friendships f join public.profiles p
     on p.id=case when f.requester_id=auth.uid() then f.addressee_id else f.requester_id end
