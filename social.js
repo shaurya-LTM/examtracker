@@ -1,7 +1,7 @@
 (() => {
   const cfg = window.PREPTRACK_SUPABASE_CONFIG;
   if (!window.supabase?.createClient || !cfg?.url || !cfg?.publishableKey) return;
-  const db = window.supabase.createClient(cfg.url, cfg.publishableKey);
+  const db = window.PREPTRACK_DB || (window.PREPTRACK_DB = window.supabase.createClient(cfg.url, cfg.publishableKey));
   const nav = document.querySelector('.main-nav');
   const account = document.getElementById('account');
   if (!nav || !account) return;
