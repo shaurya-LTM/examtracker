@@ -13,12 +13,12 @@ declare cid uuid; raw_code text;
 begin
   if auth.uid() is null then raise exception 'Authentication required'; end if;
   if length(trim(p_name)) not between 2 and 60 then raise exception 'Circle name must be 2–60 characters'; end if;
-  raw_code := upper(encode(extensions.gen_random_bytes(6),'hex'));
+  raw_code := upper(encode(gen_random_bytes(6),'hex'));
   insert into public.circles(owner_id,name,description,is_private)
     values(auth.uid(),trim(p_name),left(p_description,500),true) returning id into cid;
   insert into public.circle_members(circle_id,user_id,role) values(cid,auth.uid(),'owner');
   insert into public.circle_invites(circle_id,token_hash,expires_at,max_uses,created_by)
-    values(cid,encode(extensions.digest(raw_code,'sha256'),'hex'),now()+interval '7 days',25,auth.uid());
+    values(cid,encode(digest(raw_code,'sha256'),'hex'),now()+interval '7 days',25,auth.uid());
   return query select cid,raw_code;
 end $$;
 
@@ -28,7 +28,7 @@ declare cid uuid; invite_id uuid;
 begin
   if auth.uid() is null then raise exception 'Authentication required'; end if;
   select i.id,i.circle_id into invite_id,cid from public.circle_invites i
-  where i.token_hash=encode(extensions.digest(upper(trim(p_invite_code)),'sha256'),'hex')
+  where i.token_hash=encode(digest(upper(trim(p_invite_code)),'sha256'),'hex')
     and i.expires_at>now() and i.uses<i.max_uses
   for update;
   if invite_id is null then raise exception 'Invite code is invalid, expired or exhausted'; end if;
@@ -46,9 +46,9 @@ begin
     raise exception 'Only the circle owner can rotate the invite';
   end if;
   delete from public.circle_invites where circle_id=p_circle_id;
-  raw_code := upper(encode(extensions.gen_random_bytes(6),'hex'));
+  raw_code := upper(encode(gen_random_bytes(6),'hex'));
   insert into public.circle_invites(circle_id,token_hash,expires_at,max_uses,created_by)
-  values(p_circle_id,encode(extensions.digest(raw_code,'sha256'),'hex'),now()+interval '7 days',25,auth.uid());
+  values(p_circle_id,encode(digest(raw_code,'sha256'),'hex'),now()+interval '7 days',25,auth.uid());
   return raw_code;
 end $$;
 
