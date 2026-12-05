@@ -27,7 +27,8 @@ Run these in order in the Supabase SQL Editor:
 4. `supabase/migrations/003_runtime_hotfix.sql`.
 5. `supabase/migrations/004_signup_academic_profile.sql`.
 6. `supabase/migrations/005_authenticated_table_grants.sql`.
-7. The generated Semester I syllabus seed SQL supplied with this update.
+7. `supabase/migrations/006_leaderboard_username_ambiguity.sql`.
+8. The generated Semester I syllabus seed SQL supplied with this update.
 
 Do not rerun the foundation schema on an existing populated project. Migrations 003 and 004 are safe to rerun. Do not expose a service-role key or database password in frontend code.
 
